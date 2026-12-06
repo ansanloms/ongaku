@@ -4,7 +4,7 @@ services:
   navidrome:
     image: docker.io/deluan/navidrome:0.65.0
     ports:
-      - ${NAVIDROME_PORT:-4533}:4533
+      - 127.0.0.1:${NAVIDROME_PORT:-4533}:4533
     restart: unless-stopped
     environment:
       TZ: ${TZ}
@@ -28,7 +28,7 @@ services:
   feishin:
     image: ghcr.io/jeffvli/feishin:1.17.0
     ports:
-      - ${FEISHIN_PORT:-9180}:9180
+      - 127.0.0.1:${FEISHIN_PORT:-9180}:9180
     restart: unless-stopped
     environment:
       TZ: ${TZ}
